@@ -45,6 +45,7 @@ return {
         spell = false, -- sets vim.opt.spell
         signcolumn = "yes", -- sets vim.opt.signcolumn to yes
         wrap = false, -- sets vim.opt.wrap
+        clipboard = "unnamedplus", -- y/d/p dùng chung clipboard macOS, không còn lệch register
       },
       g = { -- vim.g.<key>
         -- configure global vim variables (vim.g)
@@ -69,6 +70,7 @@ return {
         ["<D-s>"] = { "<cmd>w<CR>", desc = "Save file" },
         ["<D-a>"] = { "gg<S-v>G", desc = "Select all" },
         ["<C-a>"] = { "gg<S-v>G", desc = "Select all" },
+        ["<D-v>"] = { '"+p', desc = "Paste from system clipboard" },
 
         ["<Tab>"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["<S-Tab>"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
@@ -101,12 +103,31 @@ return {
         ["<C-l>"] = { "<cmd> TmuxNavigateRight<CR>", desc = "window right" },
         ["<C-j>"] = { "<cmd> TmuxNavigateDown<CR>", desc = "window down" },
       },
+      -- NOTE: INSERT MODE
+      i = {
+        -- Cmd+V: paste từ clipboard macOS
+        ["<D-v>"] = { "<C-r>+", desc = "Paste from system clipboard" },
+      },
       -- NOTE: VISUAL MODE
       v = {
         -- save
         ["<D-s>"] = { "<cmd>w<CR>", desc = "Save file" },
         ["<D-a>"] = { "gg<S-v>G", desc = "Select all" },
         ["<C-a>"] = { "gg<S-v>G", desc = "Select all" },
+
+        -- Clipboard: Cmd+C copy, Cmd+V paste, Cmd+X cut (system clipboard)
+        ["<D-c>"] = { '"+y', desc = "Copy to system clipboard" },
+        ["<D-x>"] = { '"+d', desc = "Cut to system clipboard" },
+        ["<D-v>"] = { '"+p', desc = "Replace selection with system clipboard" },
+
+        -- X: ở visual BLOCK (<C-v>) thì cut ra clipboard; visual thường giữ hành vi mặc định
+        ["x"] = {
+          function()
+            local keys = vim.fn.mode() == "\22" and '"+d' or "x"
+            vim.api.nvim_feedkeys(keys, "n", false)
+          end,
+          desc = "Cut (block -> system clipboard)",
+        },
         ["<D>f"] = {
           function() vim.lsp.buf.format(require("astrolsp").format_opts) end,
           desc = "Format buffer",
