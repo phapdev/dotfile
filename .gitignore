@@ -11,3 +11,12 @@ gh/
 
 
 suiup/
+
+# app data & secrets
+exercism/
+com.tolaria.app/
+opencode/
+
+# log rác
+*.log
+*.log.*
