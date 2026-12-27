@@ -111,11 +111,11 @@ return {
           function() vim.lsp.buf.format(require("astrolsp").format_opts) end,
           desc = "Format buffer",
         },
-        -- Tmux navigation
-        ["<C-h>"] = { "<cmd> TmuxNavigateLeft<CR>", desc = "window left" },
-        ["<C-l>"] = { "<cmd> TmuxNavigateRight<CR>", desc = "window right" },
-        ["<C-j>"] = { "<cmd> TmuxNavigateDown<CR>", desc = "window down" },
-        ["<C-k>"] = { "<cmd> TmuxNavigateUp", desc = "window up" },
+        -- -- Tmux navigation
+        -- ["<C-h>"] = { "<cmd> TmuxNavigateLeft<CR>", desc = "window left" },
+        -- ["<C-l>"] = { "<cmd> TmuxNavigateRight<CR>", desc = "window right" },
+        -- ["<C-j>"] = { "<cmd> TmuxNavigateDown<CR>", desc = "window down" },
+        -- ["<C-k>"] = { "<cmd> TmuxNavigateUp", desc = "window up" },
       },
       -- NOTE: TERMINAL MODE
       t = {
@@ -123,11 +123,11 @@ return {
         ["<A-h>"] = { "<Cmd>ToggleTerm size=10 direction=horizontal<CR>", desc = "ToggleTerm horizontal" },
         ["<A-v>"] = { " <Cmd>ToggleTerm size=80 direction=vertical<CR> ", desc = "ToggleTerm vertical split" },
 
-        -- NOTE:  Tmux navigation
-        ["<C-h>"] = { "<cmd> TmuxNavigateLeft<CR>", desc = "window left" },
-        ["<C-l>"] = { "<cmd> TmuxNavigateRight<CR>", desc = "window right" },
-        ["<C-j>"] = { "<cmd> TmuxNavigateDown<CR>", desc = "window down" },
-        ["<C-k>"] = { "<cmd> TmuxNavigateUp", desc = "window up" },
+        -- -- NOTE:  Tmux navigation
+        -- ["<C-h>"] = { "<cmd> TmuxNavigateLeft<CR>", desc = "window left" },
+        -- ["<C-l>"] = { "<cmd> TmuxNavigateRight<CR>", desc = "window right" },
+        -- ["<C-j>"] = { "<cmd> TmuxNavigateDown<CR>", desc = "window down" },
+        -- ["<C-k>"] = { "<cmd> TmuxNavigateUp", desc = "window up" },
       },
     },
   },
